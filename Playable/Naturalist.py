@@ -50,16 +50,6 @@ class Naturalist(Player):
         self.mp += self.rmp
         slow_print(f'{self.name}의 {self.rmp}만큼 재생되어 {self.mp} 남았습니다.')
         print()
-        if self.uturn > 0:
-            self.utarget[0].hp -= int((((self.ad*8.98) * 0.9) + 400) * (100/(100+target.de)))
-            self.uturn -= 1
-            if self.uturn == 0:
-                self.utarget[0].remove()
-        if self.bdbturn > 0:
-            self.bdbturn -= 1
-            if self.bdbturn == 0:
-                self.bdbtarget[0].de = self.bdbtarget[0].de / 0.3
-                self.bdbtarget[0].remove()
         self.turn += 1
         self.passive()
 
